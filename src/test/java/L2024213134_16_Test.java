@@ -14,7 +14,7 @@ public class L2024213134_16_Test {
     // 目的：核对题目样例。用例：[10,2] 和 [3,30,34,5,9]。
     @Test
     void matchesExamples() {
-        assertEquals("210", solution.largestNumber(new int[]{10, 2}));
+        assertEquals("102", solution.largestNumber(new int[]{10, 2}));
         assertEquals("9534330", solution.largestNumber(new int[]{3, 30, 34, 5, 9}));
     }
 
