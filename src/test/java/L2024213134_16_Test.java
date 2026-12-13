@@ -2,6 +2,7 @@ import java.util.Arrays;
 
 import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /*
@@ -14,7 +15,7 @@ public class L2024213134_16_Test {
     // 目的：核对题目样例。用例：[10,2] 和 [3,30,34,5,9]。
     @Test
     void matchesExamples() {
-        assertEquals("102", solution.largestNumber(new int[]{10, 2}));
+        assertEquals("210", solution.largestNumber(new int[]{10, 2}));
         assertEquals("9534330", solution.largestNumber(new int[]{3, 30, 34, 5, 9}));
     }
 
@@ -57,6 +58,17 @@ public class L2024213134_16_Test {
         assertEquals("7", solution.largestNumber(new int[]{7}));
         assertEquals("0", solution.largestNumber(new int[]{0}));
     }
+
+    // 目的：验证不会就地修改调用者传入的数组。
+    @Test
+    void preservesInputOrder() {
+        int[] input = {3, 30, 34, 5, 9};
+        int[] original = input.clone();
+
+        assertEquals("9534330", solution.largestNumber(input));
+        assertArrayEquals(original, input);
+    }
+
 
     // 目的：用全排列独立校验。用例：从 {0,1,10,12,121} 取长度 1 至 5 的数组。
     @Test
